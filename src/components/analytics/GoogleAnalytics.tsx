@@ -36,9 +36,8 @@ export function GoogleAnalytics({ gaId = siteConfig.googleAnalyticsId }: GoogleA
   return (
     <>
       {/* 1. Google Consent Mode v2 Defaults Initialization (Must execute before tag config) */}
-      <Script
+      <script
         id="google-consent-mode-v2-init"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];

@@ -175,6 +175,11 @@
     border-color 0.4s ease;
 }
 
+.item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
 /* Open editorial gutter alignment */
 .item:nth-child(odd) {
   border-right: 1px solid var(--color-line);
@@ -454,12 +459,5 @@
   .bgItem {
     clip-path: none !important;
     transition: opacity 0.3s ease;
-  }
-  .itemHovered {
-    transform: none !important;
-  }
-  .itemHovered .itemTitle,
-  .itemHovered .cornerIcon {
-    transform: none !important;
   }
 }

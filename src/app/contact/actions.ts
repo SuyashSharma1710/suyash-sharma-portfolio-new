@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "../../content/site";
+
 export interface ContactFormState {
   success?: boolean;
   message?: string;
@@ -49,18 +51,49 @@ export async function submitContactForm(
     };
   }
 
-  // Real-world server processing simulation / log
-  // Can be hooked up to Resend, SendGrid, or Nodemailer via environment variables
-  console.log("[CONTACT_FORM_SUBMISSION]", {
-    name,
-    email,
-    scope,
-    messageLength: message.length,
-    timestamp: new Date().toISOString(),
-  });
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (!resendApiKey) {
+    console.error("[CONTACT_FORM_ERROR] RESEND_API_KEY is not configured.");
+    return {
+      success: false,
+      message: `Contact delivery is temporarily unavailable. Please email ${siteConfig.social.email} directly.`,
+    };
+  }
 
-  return {
-    success: true,
-    message: "Thank you for reaching out. Your message has been dispatched successfully.",
-  };
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
+        to: [siteConfig.social.email],
+        reply_to: email,
+        subject: `[Portfolio] ${scope || "Inquiry"} from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\nScope: ${scope}\n\n${message}`,
+      }),
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      console.error("[CONTACT_FORM_ERROR] Resend API failed:", response.status, detail);
+      return {
+        success: false,
+        message: `Failed to send your message. Please email ${siteConfig.social.email} directly.`,
+      };
+    }
+
+    return {
+      success: true,
+      message: "Thank you for reaching out. Your message has been dispatched successfully.",
+    };
+  } catch (err) {
+    console.error("[CONTACT_FORM_ERROR] Network error:", err);
+    return {
+      success: false,
+      message: `Network error while sending. Please email ${siteConfig.social.email} directly.`,
+    };
+  }
 }

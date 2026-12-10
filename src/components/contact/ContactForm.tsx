@@ -145,6 +145,11 @@ export function ContactForm() {
         </div>
 
         {/* Form Footer */}
+        {state.success === false && state.message && !state.errors && (
+          <p className={styles.fieldError} role="alert">
+            {state.message}
+          </p>
+        )}
         <div className={styles.formFooter}>
           <button
             type="submit"

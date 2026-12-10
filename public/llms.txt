@@ -31,6 +31,7 @@
 - [Lab & Experiments](https://suyash-sharma-portfolio-new.vercel.app/lab): Interactive software artifacts, prototypes, and offline AI experiments.
 - [About](https://suyash-sharma-portfolio-new.vercel.app/about): Background, engineering philosophy, and verified work history.
 - [Contact](https://suyash-sharma-portfolio-new.vercel.app/contact): Direct communication channels and inquiry forms.
+- [Resume](https://suyash-sharma-portfolio-new.vercel.app/resume): Direct redirect to the latest PDF resume.
 
 ## Full Context
 For comprehensive technical documentation, full project case studies, and verified career history, see [llms-full.txt](https://suyash-sharma-portfolio-new.vercel.app/llms-full.txt).

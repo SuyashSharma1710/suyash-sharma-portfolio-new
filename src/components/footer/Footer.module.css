@@ -90,6 +90,12 @@
   50% { transform: scale(1.3); opacity: 0.6; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .statusPulse {
+    animation: none;
+  }
+}
+
 .statusLabel {
   font-family: var(--font-mono);
   font-size: clamp(0.65rem, 0.62rem + 0.15vw, 0.72rem);

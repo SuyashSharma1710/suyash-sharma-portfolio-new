@@ -17,6 +17,7 @@ import React, {
   useEffect,
   useState,
   useCallback,
+  useMemo,
   useRef,
 } from "react";
 import { soundEngine, type SoundType } from "@/lib/sound/soundEngine";
@@ -164,8 +165,13 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const contextValue = useMemo(
+    () => ({ soundEnabled, toggleSound, play }),
+    [soundEnabled, toggleSound, play]
+  );
+
   return (
-    <SoundContext.Provider value={{ soundEnabled, toggleSound, play }}>
+    <SoundContext.Provider value={contextValue}>
       {children}
     </SoundContext.Provider>
   );

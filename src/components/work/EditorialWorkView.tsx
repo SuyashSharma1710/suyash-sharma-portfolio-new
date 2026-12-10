@@ -174,8 +174,6 @@ export function EditorialWorkView({ projects }: EditorialWorkViewProps) {
   // Resolve cover image and destination link
   const coverImg =
     activeProject.coverImage || `/images/previews/${activeProject.slug}.png`;
-  const primaryDest = activeProject.liveUrl || activeProject.githubUrl || "#";
-  const isExternal = primaryDest.startsWith("http");
   const deliverablesList = (activeProject as ClientProject).deliverables;
   const platformName = (activeProject as ClientProject).platform;
 

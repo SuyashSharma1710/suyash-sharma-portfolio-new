@@ -58,7 +58,6 @@ export const siteConfig: SiteConfig = {
     email:     "suyashsharma171001@gmail.com",
     phone:     "+91 87550 63079",
   },
-  phone: "+91 87550 63079",
   postalCode: "110065",
   alumniOf: [
     { name: "College of Engineering Roorkee", type: "CollegeOrUniversity" },

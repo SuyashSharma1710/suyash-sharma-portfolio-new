@@ -347,6 +347,12 @@
   50%       { opacity: 0.4; transform: scale(0.9); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .liveDot {
+    animation: none;
+  }
+}
+
 .navArrowsGroup {
   display: flex;
   align-items: center;

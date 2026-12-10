@@ -17,13 +17,13 @@ export function ConsentBanner() {
   useEffect(() => {
     setMounted(true);
     const stored = getStoredConsent();
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     if (!stored) {
       // Delay banner display slightly so it doesn't collide with preloader or hero intro
-      const timer = setTimeout(() => {
+      timer = setTimeout(() => {
         setIsOpen(true);
       }, 1500);
-      return () => clearTimeout(timer);
     } else {
       setAnalyticsAllowed(stored.analytics);
       setAdsAllowed(stored.ads);
@@ -42,6 +42,7 @@ export function ConsentBanner() {
 
     window.addEventListener("portfolio-open-consent-settings", handleOpenSettings);
     return () => {
+      if (timer) clearTimeout(timer);
       window.removeEventListener("portfolio-open-consent-settings", handleOpenSettings);
     };
   }, []);

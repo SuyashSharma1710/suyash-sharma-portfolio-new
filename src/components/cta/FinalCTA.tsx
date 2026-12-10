@@ -8,11 +8,16 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { siteConfig } from "@/content/site";
 import { ShinyText } from "@/components/ui/ShinyText";
-import { Dither } from "@/components/ui/Dither";
 import { Magnetic } from "@/lib/motion/components/Magnetic";
 import styles from "./FinalCTA.module.css";
+
+const Dither = dynamic(
+  () => import("@/components/ui/Dither").then((m) => m.Dither),
+  { ssr: false }
+);
 
 export function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null);
